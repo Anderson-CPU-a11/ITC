@@ -279,6 +279,61 @@ nav .links a{padding:8px 10px;font-size:14.5px}
 .vbox .vinfo .btn{text-align:center;margin-top:auto}
 #vx{position:absolute;top:8px;right:8px;z-index:3;width:42px;height:42px;border:0;background:var(--red);color:#fff;font:700 22px var(--head);cursor:pointer}
 @media (max-width:760px){.vbox{grid-template-columns:1fr}.vbox .vimg img{max-height:55vh}.vbox .vinfo h3{font-size:24px}}
+
+/* ===== Look amigable: bordes redondeados y transiciones suaves entre secciones (no toca logo, imágenes ni animaciones) ===== */
+html{scroll-padding-top:52px}
+.hero{isolation:isolate}
+.hero::after{display:none}
+section{z-index:1;margin-top:-34px;padding:124px 0 92px;border-radius:38px 38px 0 0;border-top:1px solid rgba(255,255,255,.07);box-shadow:0 -18px 46px -14px rgba(224,17,31,.16)}
+section.alt{background:linear-gradient(180deg,#120b0c 0,#0b0b0b 260px)}
+section:not(.alt):not(.sale):not(.join):not(.gift){background:linear-gradient(180deg,#070707 0,#000 260px)}
+section.alt::after{left:30px;right:30px;top:2px;border-radius:10px}
+.kicker{display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(224,17,31,.12);border:1px solid rgba(224,17,31,.38);font-size:14px;margin-bottom:16px}
+.kicker::before{display:none}
+h2::after{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--red),#ff8a92)}
+.grp::after{height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(224,17,31,.8),transparent);opacity:1}
+.xtag{border-radius:999px;padding:8px 24px}
+/* botones */
+.btn{clip-path:none;border-radius:999px;padding:14px 32px;box-shadow:0 10px 26px -8px rgba(224,17,31,.65)}
+.btn:hover{box-shadow:0 14px 30px -8px rgba(224,17,31,.8)}
+.btn.ghost{box-shadow:0 10px 26px -10px rgba(255,255,255,.45)}
+.chip{border-radius:999px}
+#top{border-radius:50%;box-shadow:0 8px 20px -6px rgba(224,17,31,.7)}
+/* tarjetas */
+.card,.member,.post{border:1px solid rgba(255,255,255,.09);border-radius:22px;background:linear-gradient(165deg,#141010,#090909);box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
+.member.adm{border-color:rgba(224,17,31,.5)}
+.card:hover,.member:hover,.post:hover{border-color:rgba(224,17,31,.55)}
+.ph{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0d0d0d}
+.dl{padding:9px 20px;border-radius:999px;border:1px solid rgba(224,17,31,.55);background:rgba(224,17,31,.12);color:#fff;letter-spacing:0}
+.dl:hover{letter-spacing:0;background:var(--red);border-color:var(--red)}
+.num{right:20px;top:14px}
+/* formularios y preguntas */
+input,textarea{border-radius:14px;border:1px solid rgba(255,255,255,.14);background:#0d0d0d}
+details{background:linear-gradient(165deg,#120e0e,#0a0a0a);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px 22px;margin-bottom:12px}
+details[open]{border-color:rgba(224,17,31,.4)}
+ol.rules li{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px 18px;margin-left:-6px}
+/* aliados: las esquinas animadas siguen la curva */
+.ally{border-radius:24px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(165deg,#141010,#090909)}
+.ally::before{border-top-left-radius:24px}
+.ally::after{border-bottom-right-radius:24px}
+/* ventas y ventana ampliada */
+.sitem{border-radius:24px;border:1px solid rgba(255,255,255,.09)}
+.sitem .ph{border-radius:16px}
+.sbody small{border-radius:999px;padding:4px 14px}
+.sbody .price,.vbox .vinfo .price{border-radius:14px;border-style:solid;border-color:rgba(224,17,31,.4)}
+.vbox{border-radius:26px;border:1px solid rgba(255,255,255,.12);overflow:auto}
+.vbox .vinfo small{border-radius:999px;padding:4px 14px}
+#vx{border-radius:50%;box-shadow:0 6px 16px -4px rgba(0,0,0,.7)}
+.sitem .more{border-bottom:0;padding:6px 0;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px}
+#modgrid .card{display:flex;flex-direction:column}
+#modgrid .card .dl{margin-top:auto;align-self:flex-start}
+#modgrid .card p{margin-bottom:16px}
+/* regalo */
+.box .body{border-radius:8px 8px 18px 18px}
+.box .lid{border-radius:10px}
+/* menú desplegable */
+@media (max-width:1180px){nav .links{border-radius:20px;border:1px solid rgba(255,255,255,.1);top:calc(100% + 8px)}}
+@media (max-width:700px){section{margin-top:-26px;padding:106px 0 76px;border-radius:28px 28px 0 0}.card,.member,.post{border-radius:18px}}
 </style>
 </head>
 <body>
