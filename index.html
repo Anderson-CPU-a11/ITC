@@ -15,11 +15,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"><style>#load{display:none}
-/* ===== v2: rendimiento ===== */
 .spin,.halo,.fl{will-change:transform}
 .hero.off *,.hero.off::before,html.bg *{animation-play-state:paused!important}
 @media (max-width:700px){.spin .l:nth-child(even){display:none}.halo{filter:blur(18px)}}
-/* ===== v2: efectos ===== */
 .hero::before{content:"";position:absolute;top:0;bottom:0;left:-45%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);transform:skewX(-20deg);animation:beam 7s ease-in-out infinite;pointer-events:none;z-index:1}
 @keyframes beam{0%,55%{left:-45%}100%{left:130%}}
 .fl,.halo{transition:translate .35s ease-out}
@@ -262,7 +260,6 @@ section.sale{background:radial-gradient(ellipse at 50% 0%,rgba(224,17,31,.28),tr
 nav .wrap{max-width:1380px}
 nav .links a{padding:8px 10px;font-size:14.5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;translate:0 0}h2::after{width:120px}#load{display:none}}
-
 .sitem .ph .zoom{position:absolute;right:10px;bottom:10px;z-index:2;font:700 12px var(--head);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.72);border:1px solid var(--red);padding:5px 10px;pointer-events:none}
 .sitem .more{align-self:flex-start;background:none;border:0;color:var(--red2);font:600 15px var(--head);cursor:pointer;padding:0;border-bottom:2px solid var(--red)}
 .sitem .more:hover{color:#fff}
@@ -279,8 +276,6 @@ nav .links a{padding:8px 10px;font-size:14.5px}
 .vbox .vinfo .btn{text-align:center;margin-top:auto}
 #vx{position:absolute;top:8px;right:8px;z-index:3;width:42px;height:42px;border:0;background:var(--red);color:#fff;font:700 22px var(--head);cursor:pointer}
 @media (max-width:760px){.vbox{grid-template-columns:1fr}.vbox .vimg img{max-height:55vh}.vbox .vinfo h3{font-size:24px}}
-
-/* ===== Look amigable: bordes redondeados y transiciones suaves entre secciones (no toca logo, imágenes ni animaciones) ===== */
 html{scroll-padding-top:52px}
 .hero{isolation:isolate}
 .hero::after{display:none}
@@ -293,13 +288,11 @@ section.alt::after{left:30px;right:30px;top:2px;border-radius:10px}
 h2::after{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--red),#ff8a92)}
 .grp::after{height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(224,17,31,.8),transparent);opacity:1}
 .xtag{border-radius:999px;padding:8px 24px}
-/* botones */
 .btn{clip-path:none;border-radius:999px;padding:14px 32px;box-shadow:0 10px 26px -8px rgba(224,17,31,.65)}
 .btn:hover{box-shadow:0 14px 30px -8px rgba(224,17,31,.8)}
 .btn.ghost{box-shadow:0 10px 26px -10px rgba(255,255,255,.45)}
 .chip{border-radius:999px}
 #top{border-radius:50%;box-shadow:0 8px 20px -6px rgba(224,17,31,.7)}
-/* tarjetas */
 .card,.member,.post{border:1px solid rgba(255,255,255,.09);border-radius:22px;background:linear-gradient(165deg,#141010,#090909);box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
 .member.adm{border-color:rgba(224,17,31,.5)}
 .card:hover,.member:hover,.post:hover{border-color:rgba(224,17,31,.55)}
@@ -307,16 +300,13 @@ h2::after{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--re
 .dl{padding:9px 20px;border-radius:999px;border:1px solid rgba(224,17,31,.55);background:rgba(224,17,31,.12);color:#fff;letter-spacing:0}
 .dl:hover{letter-spacing:0;background:var(--red);border-color:var(--red)}
 .num{right:20px;top:14px}
-/* formularios y preguntas */
 input,textarea{border-radius:14px;border:1px solid rgba(255,255,255,.14);background:#0d0d0d}
 details{background:linear-gradient(165deg,#120e0e,#0a0a0a);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px 22px;margin-bottom:12px}
 details[open]{border-color:rgba(224,17,31,.4)}
 ol.rules li{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px 18px;margin-left:-6px}
-/* aliados: las esquinas animadas siguen la curva */
 .ally{border-radius:24px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(165deg,#141010,#090909)}
 .ally::before{border-top-left-radius:24px}
 .ally::after{border-bottom-right-radius:24px}
-/* ventas y ventana ampliada */
 .sitem{border-radius:24px;border:1px solid rgba(255,255,255,.09)}
 .sitem .ph{border-radius:16px}
 .sbody small{border-radius:999px;padding:4px 14px}
@@ -325,74 +315,45 @@ ol.rules li{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.
 .vbox .vinfo small{border-radius:999px;padding:4px 14px}
 #vx{border-radius:50%;box-shadow:0 6px 16px -4px rgba(0,0,0,.7)}
 .sitem .more{border-bottom:0;padding:6px 0;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px}
+#vd,#vx2{white-space:pre-line}
+#modgrid .ph{position:relative;cursor:zoom-in;background:#000}
+#modgrid .ph img{object-fit:contain!important}
+#modgrid .ph .zoom{position:absolute;right:10px;bottom:10px;z-index:2;font:700 12px var(--head);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.72);border:1px solid var(--red);border-radius:999px;padding:5px 12px;pointer-events:none}
 #modgrid .card{display:flex;flex-direction:column}
 #modgrid .card .dl{margin-top:auto;align-self:flex-start}
 #modgrid .card p{margin-bottom:16px}
-/* regalo */
 .box .body{border-radius:8px 8px 18px 18px}
 .box .lid{border-radius:10px}
-/* menú desplegable */
 @media (max-width:1180px){nav .links{border-radius:20px;border:1px solid rgba(255,255,255,.1);top:calc(100% + 8px)}}
 @media (max-width:700px){section{margin-top:-26px;padding:106px 0 76px;border-radius:28px 28px 0 0}.card,.member,.post{border-radius:18px}}
 </style>
 </head>
 <body>
 <script>
-/* ==========================================================================
-   CONFIGURACIÓN DE IMÁGENES  ->  AQUÍ SOLO EDITAS ESTA PARTE
-   --------------------------------------------------------------------------
-   Escribe la ruta de la imagen entre comillas simples. Ejemplos:
-       'img/anderson.jpg'           (archivo dentro de la carpeta "img", junto a este index.html)
-       'https://mipagina.com/foto.png'   (enlace de internet)
-   Si dejas '' (vacío) se queda el diseño por defecto (inicial en el círculo / dibujo del camión).
-   Si la imagen no carga o la ruta está mal, también se queda el diseño por defecto.
-   ========================================================================== */
 window.ITC={
-
-  /* ---------- FONDO DE LA SECCIÓN INICIO ---------- */
-  fondoInicio:'1.png',        /* ejemplo: 'img/fondo.jpg'  (recomendado: horizontal, 1920x1080) */
-  fondoOpacidad:0.3,     /* qué tanto se ve: 0 = invisible, 0.3 = tenue (por defecto), 1 = fuerte */
-
-  /* ---------- FOTOS DE PERFIL DE LA COMUNIDAD ----------
-     La izquierda es el nombre EXACTO como aparece en la página, la derecha la ruta de la foto.
-     Para agregar a alguien nuevo, añade una línea:  'Nombre':'img/nombre.jpg',
-     Recomendado: foto cuadrada (ej. 400x400). Se recorta en círculo sola.            */
+  
+  fondoInicio:'1.png',        
+  fondoOpacidad:0.3,     
+  
   fotos:{
-    /* Administradores */
     'Anderson':'ander.png',
     'Tavo':'tavo.jpeg',
     'Kofla':'kofla.png',
     'Caballero':'caba.png',
     'Sori':'sori.jpeg',
-    /* ITC */
     'Benya':'benya.png',
     'Fabian':'fabian.jpg',
     'Jekko Daza':'jekko.jpeg',
     'Diego Erazo':'diego.png',
   },
-
-  /* ---------- ALIADOS (aparecen al final de la página) ----------
-     nombre: texto que se muestra si no hay logo (o si el logo no carga)
-     logo:   ruta del logo SIN FONDO (PNG o SVG transparente), ej. 'img/aliado1.png'
-     link:   página web del aliado, ej. 'https://sitioaliado.com'  (si lo dejas '' no es clicable)
-     Para agregar otro, copia una línea completa y sepárala con coma.
-     Si borras todas las líneas, la sección Aliados se oculta sola.                       */
+  
   aliados:[
     {nombre:'XPS', logo:'xps.png', link:'https://sites.google.com/view/clan-xps/inicio'},
     {nombre:'Rojo Truckers', logo:'rojo.png', link:'https://rojopagina-1.onrender.com/'},
     {nombre:'Camilo Designs', logo:'cami.jpg', link:'https://discord.gg/wk4t3bU8nk'},
      {nombre:'RAFA', logo:'RAFA.png', link:'https://rafa30229systems.com/'},
   ],
-
-  /* ---------- VENTAS (skins personalizadas) ----------
-     nombre:      nombre de la skin
-     precio:      texto del precio, ej. '$30.000 COP' o '10 USD'
-     descripcion: texto corto (qué incluye, camión, etc.)
-     imagen:      ruta de la foto de la skin, ej. 'skin1.png'
-     link:        a dónde lleva el botón (tu Discord, WhatsApp, etc.). Si lo dejas '' no sale botón.
-     boton:       texto del botón, ej. 'Comprar'
-     Para agregar otra venta, copia una línea completa y sepárala con coma.
-     Si borras todas las líneas, la sección Ventas se oculta sola.                         */
+  
   ventas:[
     {nombre:'Skin', precio:'Para mayor informacion dale a Comprar', descripcion:'Skins personalizadas para carros del DLC del Road Trip ford.', imagen:'road.png', link:'https://discord.com/users/397830516159676426', boton:'Comprar'},
     {nombre:'Skin', precio:'Para mayor informacion dale a Comprar', descripcion:'Skins trailer Romarco', imagen:'carp.png', link:'https://discord.com/users/397830516159676426', boton:'Comprar'},
@@ -410,7 +371,6 @@ window.ITC={
 <button class="kebab" id="kebab" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
 </div></nav>
 <div class="ticker" aria-label="Avisos"><span>❄ ¡Feliz Navidad desde ITC! ❄ ◆ Bienvenido a Imperium Truckers Corporation ◆ Reclutamiento abierto ◆ Convoy de inauguración muy pronto ◆ Únete a nuestro Discord ◆ Camino despejado, conductores</span></div>
-
 <header class="hero" id="inicio"><div class="bgimg" aria-hidden="true"></div><canvas id="fx"></canvas><div class="road"></div><div class="sleigh" aria-hidden="true">🦌🦌🛷</div><div class="lights" id="lights" aria-hidden="true"></div>
 <div class="orn" style="left:5%;--h:100px;--d:0s"><i></i></div><div class="orn o2" style="left:13%;--h:150px;--d:-1.2s"><i></i></div><div class="orn o2" style="left:87%;--h:120px;--d:-2.2s"><i></i></div><div class="orn" style="left:95%;--h:160px;--d:-.6s"><i></i></div>
 <div class="wrap">
@@ -422,7 +382,6 @@ window.ITC={
 <div class="cta"><a class="btn" href="#unete">Unirme a ITC</a><a class="btn ghost" href="#anuncios">Ver anuncios</a></div>
 <p class="xcd" id="xcd"></p>
 </div></header>
-
 <section class="alt" id="nosotros"><div class="wrap">
 <div class="kicker">Quiénes somos</div>
 <h2>Una empresa virtual hecha por conductores</h2>
@@ -433,8 +392,6 @@ window.ITC={
 <div class="card"><span class="num">03</span><h3>Comunidad unida</h3><p>Ambiente sano, sin toxicidad, abierto a nuevos y veteranos.</p></div>
 </div>
 </div></section>
-
-
 <section id="comunidad"><div class="wrap">
 <div class="kicker">Equipo</div>
 <h2>Nuestra comunidad</h2>
@@ -454,9 +411,6 @@ window.ITC={
 <div class="member"><div class="avatar"><img loading="lazy" decoding="async" src="diego.png" alt="Diego Erazo"></div><h3>Diego Erazo</h3><p>ITC</p></div>
 </div>
 </div></section>
-
-
-
 <section class="alt" id="anuncios"><div class="wrap">
 <div class="kicker">Novedades</div>
 <h2>Anuncios</h2>
@@ -464,30 +418,27 @@ window.ITC={
 <article class="post"><div class="ph"><img loading="lazy" decoding="async" src="truck.png" alt="Imperium Truckers Corporation" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div><small>15/11/2026</small><h3>👑 ¡NACE IMPERIUM TRUCKERS CORPORATION! 👑</h3><p>Hoy comienza una nueva historia sobre ruedas. Somos una comunidad de apasionados por American Truck Simulator y Euro Truck Simulator 2, presentes en HAULMP. 🚛 No exigimos kilómetros, solo ganas de rutear, compartir y representar con orgullo nuestros colores. 🔥 ¡Las puertas de IMPERIUM están abiertas! Únete a nuestra familia y sé parte de este gran comienzo. Una corporación, una comunidad, un mismo camino.</p></div></article>
 </div>
 </div></section>
-
 <section id="mods"><div class="wrap">
 <div class="kicker">Personaliza tu juego</div>
 <h2>Mods</h2>
 <p style="margin-top:18px">Orden de uso recomendado.</p>
 <div class="grid" id="modgrid">
-<div class="card" data-cat=""><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="ford.png" alt="ROAD TRIP SKIN PACK (SKINS)." style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ROAD TRIP SKIN PACK (SKINS).</h3><p>ACTUALIZADA 28/11/2026</p><a class="dl" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3811668836">Descargar</a></div>
-   <div class="card" data-cat=""><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="trucks.png" alt="TRUCKS AND TRAILERS (SKINS)." style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>TRUCKS AND TRAILERS (SKINS).</h3><p>NUEVO 28/11/2026</p><a class="dl" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3847177605">Descargar</a></div>
-<div class="card" data-cat=""><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="remolques.png" alt="Pack de skins romarco-by caballero" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>Pack de skins romarco-by caballero</h3><p>ACTUALIZADA 23/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/v1.0/PACK_DE_SKINS_ROMARCO.scs">Descargar</a></div>
-<div class="card" data-cat=""><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="01.png" alt="ITC PACK CAMIONES 1" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK CAMIONES 1</h3><p>ACTUALIZADA 29/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/V1.0.2/ITC_PACK_CAMIONES_01_SERVER_128.scs">Descargar</a></div>
-<div class="card" data-cat=""><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="trailers.png" alt="ITC PACK TRAILERS" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK TRAILERS</h3><p>ACTUALIZADA 29/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/1.0.0/ITC_PACK_TRAILERS_SERVER_128.scs">Descargar</a></div>
-<div class="card" data-cat=""><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="rines.png" alt="ITC PACK RINES" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK RINES</h3><p>ACTUALIZADA 29/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/V1.0.1/ITC_PACK_RINES_SERVER_128.scs">Descargar</a></div>
-<div class="card" data-cat=""><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="lueces.png" alt="ITC PACK LUCES (DEBES DESCOMPRIMIR)" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK LUCES (DEBES DESCOMPRIMIR)</h3><p>ACTUALIZADA 30/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/V1.0.0/ITC_PACK_LUCES_SERVER_128.rar">Descargar</a></div>
-<div class="card" data-cat=""><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="pronto.png" alt="ITC PACK Camiones 02" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK Camiones 02</h3><p>MUY PRONTO</p><a class="dl" href="">PRONTO</a></div>
+<div class="card" data-cat="" data-desc="Skins personalizadas para los vehículos del DLC Road Trip (Ford).&#10;Se descarga desde el Workshop de Steam: suscríbete al mod y actívalo en el administrador de mods respetando el orden de uso recomendado para evitar conflictos con otros mods."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="ford.png" alt="ROAD TRIP SKIN PACK (SKINS)." style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ROAD TRIP SKIN PACK (SKINS).</h3><p>ACTUALIZADA 28/11/2026</p><a class="dl" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3811668836">Descargar</a></div>
+   <div class="card" data-cat="" data-desc="Pack de skins para camiones y trailers, la novedad más reciente de la comunidad ITC.&#10;Descárgalo desde el Workshop de Steam, suscríbete y actívalo en el administrador de mods. Recuerda seguir el orden de uso recomendado."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="trucks.png" alt="TRUCKS AND TRAILERS (SKINS)." style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>TRUCKS AND TRAILERS (SKINS).</h3><p>NUEVO 28/11/2026</p><a class="dl" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3847177605">Descargar</a></div>
+<div class="card" data-cat="" data-desc="Pack de skins para el trailer Romarco, creado por Caballero.&#10;Descarga el archivo .scs, cópialo a la carpeta mod del juego (Documentos > American Truck Simulator > mod) y actívalo desde el administrador de mods."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="remolques.png" alt="Pack de skins romarco-by caballero" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>Pack de skins romarco-by caballero</h3><p>ACTUALIZADA 23/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/v1.0/PACK_DE_SKINS_ROMARCO.scs">Descargar</a></div>
+<div class="card" data-cat="" data-desc="Primer pack de camiones de ITC, preparado para usarse en el servidor.&#10;Descarga el archivo .scs, cópialo a la carpeta mod del juego y actívalo en el administrador de mods siguiendo el orden recomendado."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="01.png" alt="ITC PACK CAMIONES 1" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK CAMIONES 1</h3><p>ACTUALIZADA 29/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/V1.0.2/ITC_PACK_CAMIONES_01_SERVER_128.scs">Descargar</a></div>
+<div class="card" data-cat="" data-desc="Pack de trailers de ITC, preparado para usarse en el servidor.&#10;Descarga el archivo .scs, cópialo a la carpeta mod del juego y actívalo en el administrador de mods siguiendo el orden recomendado."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="trailers.png" alt="ITC PACK TRAILERS" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK TRAILERS</h3><p>ACTUALIZADA 29/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/1.0.0/ITC_PACK_TRAILERS_SERVER_128.scs">Descargar</a></div>
+<div class="card" data-cat="" data-desc="Pack de rines de ITC, preparado para usarse en el servidor.&#10;Descarga el archivo .scs, cópialo a la carpeta mod del juego y actívalo en el administrador de mods siguiendo el orden recomendado."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="rines.png" alt="ITC PACK RINES" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK RINES</h3><p>ACTUALIZADA 29/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/V1.0.1/ITC_PACK_RINES_SERVER_128.scs">Descargar</a></div>
+<div class="card" data-cat="" data-desc="Pack de luces de ITC, preparado para usarse en el servidor.&#10;El archivo viene comprimido (.rar): descomprímelo antes de copiar el mod a la carpeta mod del juego y actívalo en el administrador de mods."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="lueces.png" alt="ITC PACK LUCES (DEBES DESCOMPRIMIR)" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK LUCES (DEBES DESCOMPRIMIR)</h3><p>ACTUALIZADA 30/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/V1.0.0/ITC_PACK_LUCES_SERVER_128.rar">Descargar</a></div>
+<div class="card" data-cat="" data-desc="Próximamente: el segundo pack de camiones de ITC está en preparación.&#10;Muy pronto estará disponible en esta sección. Mantente atento a los anuncios y a nuestro Discord."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="pronto.png" alt="ITC PACK Camiones 02" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK Camiones 02</h3><p>MUY PRONTO</p><a class="dl" href="">PRONTO</a></div>
 </div>
 </div></section>
-
 <section class="sale" id="ventas"><div class="wrap">
 <div class="kicker">Tienda ITC</div>
 <h2>Ventas</h2>
 <p style="margin-top:18px">Skins personalizadas hechas a tu medida. Escríbenos por Discord para comprar.</p>
 <div class="sales" id="sales"></div>
 </div></section>
-
 <section class="alt" id="videos"><div class="wrap">
 <div class="kicker">De nuestros conductores</div>
 <h2>Videos</h2>
@@ -497,7 +448,6 @@ window.ITC={
    <div class="card"><h3>🚛 ¡MOD IMPERDIBLE! CATRACHA W900 + PACK DE ANTENAS | ATS</h3><p>Por: Caballero</p><a class="dl" href="https://www.youtube.com/watch?v=TpCgndAauhQ">Ver video</a></div>
 </div>
 </div></section>
-
 <section id="ingreso"><div class="wrap">
 <div class="kicker">Solicitud</div>
 <h2>Pide tu ingreso</h2>
@@ -512,7 +462,6 @@ window.ITC={
 <textarea id="res" rows="5" readonly aria-label="Solicitud generada"></textarea>
 <p style="margin-top:14px"><button class="btn ghost" id="cp" hidden>Copiar solicitud</button></p>
 </div></section>
-
 <section class="alt" id="reglas"><div class="wrap">
 <div class="kicker">Convivencia</div>
 <h2>Reglas de la comunidad</h2>
@@ -523,7 +472,6 @@ window.ITC={
 <li><b>Participa.</b> Avisa si no puedes asistir a un convoy o te ausentarás un tiempo.</li>
 </ol>
 </div></section>
-
 <section class="gift" id="regalo"><div class="wrap">
 <div class="kicker">Sorpresa</div>
 <h2>Regalo de ITC</h2>
@@ -531,7 +479,6 @@ window.ITC={
 <button class="box" id="box" aria-label="Abrir regalo"><span class="lid"></span><span class="body"></span></button>
 <p class="gm" id="gm">¿Qué habrá dentro?</p>
 </div></section>
-
 <section><div class="wrap">
 <div class="kicker">Dudas frecuentes</div>
 <h2>Preguntas</h2>
@@ -541,7 +488,6 @@ window.ITC={
 <details><summary>¿Hay que jugar todos los días?</summary><p>No. Solo pedimos actividad razonable y aviso si te ausentas.</p></details>
 <details><summary>¿Aceptan principiantes?</summary><p>Claro, los nuevos son bienvenidos y los veteranos ayudan.</p></details>
 </div></div></section>
-
 <section class="alt" id="redes"><div class="wrap">
 <div class="kicker">Síguenos</div>
 <h2>Nuestras redes</h2>
@@ -552,22 +498,19 @@ window.ITC={
 <a class="card soc" href="https://www.youtube.com/@Imperium-ITC"><span class="ico">YT</span><div><h3>Youtube</h3><p>Youtube oficial ITC</p></div></a>
 </div>
 </div></section>
-
 <section class="join" id="unete"><div class="wrap">
 <h2>Súmate al imperio</h2>
 <p>Entra a nuestro Discord, preséntate y espera tu convoy de bienvenida.</p>
 <a class="btn" href="https://discord.gg/ADrjMaFfzX">Unirme al Discord</a>
 </div></section>
-
 <section class="alt" id="aliados"><div class="wrap">
 <div class="kicker">Juntos llegamos más lejos</div>
 <h2>Nuestros aliados</h2>
 <p style="margin-top:18px">Comunidades y empresas que caminan con ITC.</p>
 <div class="allies" id="allies"></div>
 </div></section>
-
 <footer><div class="bar"></div>© 2026 Imperium Truckers Corporation (ITC). Comunidad no oficial de American Truck Simulator.<br>❄ ¡Felices fiestas! ❄</footer>
-<div id="vm" role="dialog" aria-modal="true" aria-label="Detalle de la skin"><div class="vbox"><button id="vx" type="button" aria-label="Cerrar">×</button><div class="vimg"><img id="vimg" alt=""></div><div class="vinfo"><small>Skin personalizada</small><h3 id="vt"></h3><p id="vd"></p><p id="vx2"></p><div class="price" id="vp"></div><a class="btn" id="vb" target="_blank" rel="noopener">Comprar</a></div></div></div>
+<div id="vm" role="dialog" aria-modal="true" aria-label="Detalle de la skin"><div class="vbox"><button id="vx" type="button" aria-label="Cerrar">×</button><div class="vimg"><img id="vimg" alt=""></div><div class="vinfo"><small id="vs">Skin personalizada</small><h3 id="vt"></h3><p id="vd"></p><p id="vx2"></p><div class="price" id="vp"></div><a class="btn" id="vb" target="_blank" rel="noopener">Comprar</a></div></div></div>
 <button id="top" aria-label="Volver arriba">↑</button>
 <script>
 (function(){
@@ -636,9 +579,7 @@ var b=document.getElementById('box'),g=document.getElementById('gm'),M=['Que San
 b.onclick=function(){var i;do{i=Math.floor(Math.random()*M.length)}while(i===last);last=i;b.classList.remove('open');void b.offsetWidth;b.classList.add('open');g.style.animation='none';void g.offsetWidth;g.style.animation='';g.textContent=M[i]};
 })();
 </script>
-
 <script>
-/* Aplica la configuración de imágenes de arriba (no necesitas tocar esto) */
 (function(){
 var C=window.ITC||{},bg=document.querySelector('.bgimg');
 if(bg&&C.fondoOpacidad!=null)bg.style.opacity=C.fondoOpacidad;
@@ -673,10 +614,8 @@ addEventListener('scroll',function(){set(false)},{passive:true});
 })();
 </script>
 <script>
-/* Dibuja las ventas definidas arriba en window.ITC.ventas (no necesitas tocar esto) */
 (function(){
 var V=(window.ITC&&ITC.ventas)||[],box=document.getElementById('sales'),sec=document.getElementById('ventas');
-if(!V.length){sec.style.display='none';var l=document.querySelector('a[href="#ventas"]');if(l)l.style.display='none';return}
 var vm=document.getElementById('vm'),last=null;
 function openM(v){
  document.getElementById('vimg').src=v.imagen||'';document.getElementById('vimg').alt=v.nombre||'Skin';
@@ -685,11 +624,14 @@ function openM(v){
  var x=document.getElementById('vx2');x.textContent=v.detalle||'';x.style.display=v.detalle?'':'none';
  var p=document.getElementById('vp');p.textContent=v.precio||'';p.style.display=v.precio?'':'none';
  var b=document.getElementById('vb');if(v.link){b.href=v.link;b.textContent=v.boton||'Comprar';b.style.display=''}else b.style.display='none';
+ document.getElementById('vs').textContent=v.etiqueta||'Skin personalizada';
  last=document.activeElement;vm.classList.add('open');document.body.style.overflow='hidden';document.getElementById('vx').focus()}
 function closeM(){vm.classList.remove('open');document.body.style.overflow='';if(last)try{last.focus()}catch(e){}}
 document.getElementById('vx').onclick=closeM;
 vm.addEventListener('click',function(e){if(e.target===vm)closeM()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vm.classList.contains('open'))closeM()});
+window.openM=openM;
+if(!V.length){sec.style.display='none';var l=document.querySelector('a[href="#ventas"]');if(l)l.style.display='none';return}
 V.forEach(function(v,i){
 var c=document.createElement('article');c.className='sitem';c.style.animationDelay=i*120+'ms';
 var ph=document.createElement('div');ph.className='ph';ph.textContent='Imagen de la skin';c.appendChild(ph);
@@ -711,39 +653,44 @@ box.appendChild(c)})
 (function(){
 var $=function(i){return document.getElementById(i)},Q=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,HV=matchMedia('(hover:hover)').matches;
-/* loader: se va cuando carga todo */
 var ld=$('load');function hide(){ld&&ld.classList.add('done')}
 addEventListener('load',function(){setTimeout(hide,450)});setTimeout(hide,3500);
-/* icono apple desde el favicon */
 var fi=document.querySelector('link[rel="icon"]'),ai=document.querySelector('link[rel="apple-touch-icon"]');if(fi&&ai)ai.href=fi.href;
-/* título al cambiar de pestaña + pausa de animaciones */
 var T0=document.title;document.addEventListener('visibilitychange',function(){document.title=document.hidden?'🚛 ¡Vuelve al convoy!':T0;document.documentElement.classList.toggle('bg',document.hidden)});
-/* camión en el footer */
 var ft=document.querySelector('footer');if(ft&&!RM){var r=document.createElement('span');r.className='rig';r.setAttribute('aria-hidden','true');r.textContent='🚛';ft.appendChild(r)}
 if(RM)return;
-/* títulos palabra por palabra */
 Q('section h2').forEach(function(h){var t=h.textContent.trim().split(/\s+/);h.textContent='';t.forEach(function(w,i){var o=document.createElement('span');o.className='w';var n=document.createElement('span');n.className='wi';n.style.setProperty('--i',i);n.textContent=w;o.appendChild(n);h.appendChild(o);if(i<t.length-1)h.appendChild(document.createTextNode(' '))})});
-/* kickers con efecto de decodificación */
 var CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&';
 function scr(el){var t=el.textContent,n=0,id=setInterval(function(){el.textContent=t.split('').map(function(c,i){return c===' '||i<n?c:CH[Math.random()*CH.length|0]}).join('');if((n+=.8)>=t.length+1){el.textContent=t;clearInterval(id)}},32)}
 var ko=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ko.unobserve(e.target);scr(e.target)}})},{threshold:.6});
 Q('.kicker').forEach(function(k){ko.observe(k)});
 if(HV){
-/* botones magnéticos + ola al tocar */
 Q('.btn').forEach(function(b){
 b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.16)+'px '+((e.clientY-r.top-r.height/2)*.26)+'px'});
 b.addEventListener('pointerleave',function(){b.style.translate=''})});
-/* paralaje del logo con el mouse */
 var hero=$('inicio'),fl=document.querySelector('.fl'),ha=document.querySelector('.halo'),q=0,mx=0,my=0;
 hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;if(!q){q=1;requestAnimationFrame(function(){q=0;fl.style.translate=(mx*22)+'px '+(my*14)+'px';ha.style.translate=(-mx*34)+'px '+(-my*22)+'px'})}});
 hero.addEventListener('pointerleave',function(){fl.style.translate='';ha.style.translate=''});
 }
 Q('.btn').forEach(function(b){b.addEventListener('pointerdown',function(e){var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},650)})});
-/* confeti al abrir el regalo */
 function confetti(x,y){var c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var g=c.getContext('2d'),P=[],i,col=['#e0111f','#fff','#ff3b47','#ffd7da'];
 for(i=0;i<90;i++){var a=Math.random()*6.28,v=Math.random()*9+3;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,w:Math.random()*8+4,h:Math.random()*5+3,r:Math.random()*6,vr:Math.random()*.4-.2,c:col[i%4]})}
 var t=0;(function f(){g.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()});if(++t<150)requestAnimationFrame(f);else c.remove()})()}
 var bx=$('box');if(bx)bx.addEventListener('click',function(){var r=bx.getBoundingClientRect();confetti(r.left+r.width/2,r.top+30)});
+})();
+</script>
+<script>
+(function(){
+Array.prototype.slice.call(document.querySelectorAll('#modgrid .card')).forEach(function(c){
+var ph=c.querySelector('.ph'),im=ph&&ph.querySelector('img'),dl=c.querySelector('.dl'),h=c.querySelector('h3'),p=c.querySelector('p');
+if(!ph||!im)return;
+var href=dl&&dl.getAttribute('href');
+if(dl&&!href)dl.addEventListener('click',function(e){e.preventDefault()});
+var z=document.createElement('span');z.className='zoom';z.textContent='🔍 Ampliar';ph.appendChild(z);
+function abrir(){openM({imagen:im.currentSrc||im.src,nombre:h.textContent,etiqueta:p?p.textContent:'Mod',descripcion:c.dataset.desc||'',link:href,boton:'Descargar'})}
+ph.tabIndex=0;ph.setAttribute('role','button');ph.setAttribute('aria-label','Ampliar '+h.textContent);
+ph.onclick=abrir;ph.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}}
+})
 })();
 </script>
 </body>
