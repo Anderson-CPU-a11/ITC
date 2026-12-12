@@ -360,6 +360,29 @@ section.discord{background:radial-gradient(ellipse at 50% 0%,rgba(224,17,31,.26)
 .mkc{display:block;margin:-6px 0 0 2px;font:600 12.5px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 #modgrid .ph.noimg,#mapgrid .ph.noimg{cursor:default;background:repeating-linear-gradient(135deg,#0c0c0c,#0c0c0c 14px,#120709 14px,#120709 28px);border:1px dashed rgba(224,17,31,.45)}
 .ph.noimg img,.ph.noimg .zoom{display:none}
+/* directo */
+.lv{position:relative;margin-top:38px;padding:22px;border-radius:30px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,#1a1110,#0a0a0a 62%);box-shadow:0 26px 70px -28px rgba(224,17,31,.6);overflow:hidden}
+.lv::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--red),#fff,var(--red),transparent);opacity:.85}
+.lvh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.lvb{display:inline-flex;align-items:center;gap:9px;padding:6px 16px;border-radius:999px;background:#262626;color:#cfcfcf;font:700 14px var(--head);letter-spacing:.1em;text-transform:uppercase}
+.lvb i{width:9px;height:9px;border-radius:50%;background:#777}
+.lvb.on{background:var(--red);color:#fff;box-shadow:0 0 22px rgba(224,17,31,.55)}
+.lvb.on i{background:#fff;animation:dp 1.4s ease-in-out infinite}
+.lvb.up{background:#f5a623;color:#111}
+.lvb.up i{background:#111}
+.lvt{flex:1;min-width:200px;font:600 clamp(17px,2.4vw,22px)/1.25 var(--head)}
+.lvp{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.1)}
+.lvp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lvwait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:16px}
+.lvposter{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:radial-gradient(ellipse at 50% 40%,rgba(224,17,31,.35),transparent 65%),#080808 center/cover no-repeat}
+.lvposter::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.72))}
+.lvplay{position:relative;width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:30px;padding-left:5px;box-shadow:0 0 0 10px rgba(224,17,31,.25),0 18px 40px rgba(0,0,0,.6);transition:transform .25s}
+.lvposter:hover .lvplay{transform:scale(1.09)}
+.lvcap{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;text-align:left;font:600 clamp(15px,2vw,19px) var(--head)}
+.lvf{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.lvn{margin-left:auto;color:var(--mute);font-size:15px}
+nav .links a.lvdot::after{content:"";display:inline-block;width:8px;height:8px;margin-left:7px;border-radius:50%;background:var(--red);box-shadow:0 0 9px var(--red);animation:dp 1.4s ease-in-out infinite}
+@media (max-width:600px){.lv{padding:14px;border-radius:24px}.lvplay{width:64px;height:64px;font-size:24px}.lvn{margin-left:0;width:100%}}
 html{scroll-padding-top:52px}
 .hero{isolation:isolate}
 .hero::after{display:none}
@@ -437,6 +460,7 @@ window.ITC={
   ],
   
   discord:{id:'1570561978102194319', codigo:'ADrjMaFfzX', invitacion:'https://discord.gg/ADrjMaFfzX'},
+  directo:{canal:'https://www.youtube.com/@Caballero_del_Lore', canalId:'UCbU1255n0K2Yke-fSviBx9w', nombre:'Caballero del Lore', apiKey:''},
   ventas:[
     {nombre:'Skin', precio:'Para mayor informacion dale a Comprar', descripcion:'Skins personalizadas para carros del DLC del Road Trip ford.', imagen:'road.png', link:'https://discord.com/users/397830516159676426', boton:'Comprar'},
     {nombre:'Skin', precio:'Para mayor informacion dale a Comprar', descripcion:'Skins trailer Romarco', imagen:'carp.png', link:'https://discord.com/users/397830516159676426', boton:'Comprar'},
@@ -449,7 +473,7 @@ window.ITC={
 <nav><div class="wrap">
 <img data-l width="42" height="42" alt="Logo ITC">
 <div class="links" id="navlinks">
-<a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#comunidad">Comunidad</a><a href="#anuncios">Anuncios</a><a href="#mods">Mods</a><a href="#ventas">Ventas</a><a href="#videos">Videos</a><a href="#reglas">Reglas</a><a href="#regalo">Regalo</a><a href="#redes">Redes</a><a href="#discord">Discord</a><a href="#aliados">Aliados</a>
+<a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#comunidad">Comunidad</a><a href="#anuncios">Anuncios</a><a href="#mods">Mods</a><a href="#ventas">Ventas</a><a href="#videos">Videos</a><a href="#directo">Directo</a><a href="#reglas">Reglas</a><a href="#regalo">Regalo</a><a href="#redes">Redes</a><a href="#discord">Discord</a><a href="#aliados">Aliados</a>
 </div>
 <button class="kebab" id="kebab" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
 </div></nav>
@@ -500,14 +524,14 @@ window.ITC={
 <div class="news">
 <article class="post"><div class="ph"><img loading="lazy" decoding="async" src="clasi.jpg" alt="Imperium Truckers Corporation" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div><small>15/11/2026</small><h3>🚛🇨🇴 ¡IMPERIUM TRUCKERS CORPORATION TIENE UNA INVITACIÓN ESPECIAL!</h3><p>¡Saludos, compañeros camioneros!<br>Desde Imperium Truckers Corporation queremos extender una cordial invitación a todos los jugadores de Mapkalo y a nuestras comunidades aliadas para participar en una actividad muespecial:<br>🏁 ¡GRAN CONVOY DE CAMIONES CLÁSICOS!<br>Queremos rendir homenaje a aquellos gigantes que hicieron historia en las carreteras colombianas, recorriendo nuestras montañas, superando caminos difíciles y convirtiéndose en verdaderos pioneros del transporte de carga.<br>En esta ocasión, tendremos como protagonistas dos grandes representantes de aquella época: el Chevrolet Kodiak y el Chevrolet Super Brigadier. Dos máquinas que nos recuerdan una parte importante de la historia camionera de nuestro país.<br>🤝 La invitación está abierta a todos los jugadores que quieran sumarse a esta experiencia y, especialmente, a nuestras comunidades aliadas. ¡Será una excelente oportunidad para compartir carretera, fortalecer la amistad entre comunidades y disfrutar juntos de nuestra pasión por los camiones!<br>📢 ¡IMPORTANTE!<br>La fecha, la ruta, el servidor y los demás detalles de organización serán anunciados próximamente.<br>Por ahora, vayan preparando sus máquinas y corriendo la voz. ¡Esperamos contar con ustedes!<br>Imperium Truckers Corporation<br>Una misma carretera, una misma pasión. 🚛🇨🇴</p></div></article>
 </div>
-</div></section>y 
+</div></section>
 <section id="mods"><div class="wrap">
 <div class="kicker">Personaliza tu juego</div>
 <h2>Mods</h2>
 <p style="margin-top:18px">Orden de uso recomendado.</p>
 <div class="grid" id="modgrid">
 <div class="card" data-cat="" data-desc="Skins personalizadas para los vehículos del DLC Road Trip (Ford).&#10;Se descarga desde el Workshop de Steam: suscríbete al mod y actívalo en el administrador de mods respetando el orden de uso recomendado para evitar conflictos con otros mods."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="ford.png" alt="ROAD TRIP SKIN PACK (SKINS)." style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ROAD TRIP SKIN PACK (SKINS).</h3><p>ACTUALIZADA 28/11/2026</p><a class="dl" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3811668836">Descargar</a></div>
-<div class="card" data-cat="" data-desc="Pack de skins para camiones y trailers, la novedad más reciente de la comunidad ITC.&#10;Descárgalo desde el Workshop de Steam, suscríbete y actívalo en el administrador de mods. Recuerda seguir el orden de uso recomendado."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="trucks.png" alt="TRUCKS AND TRAILERS (SKINS)." style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>TRUCKS AND TRAILERS (SKINS).</h3><p>Actualizado 28/11/2026</p><a class="dl" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3847177605">Descargar</a></div>
+   <div class="card" data-cat="" data-desc="Pack de skins para camiones y trailers, la novedad más reciente de la comunidad ITC.&#10;Descárgalo desde el Workshop de Steam, suscríbete y actívalo en el administrador de mods. Recuerda seguir el orden de uso recomendado."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="trucks.png" alt="TRUCKS AND TRAILERS (SKINS)." style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>TRUCKS AND TRAILERS (SKINS).</h3><p>NUEVO 28/11/2026</p><a class="dl" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3847177605">Descargar</a></div>
 <div class="card" data-cat="" data-desc="PACK DE SKINS ROMARCO&#10;Versión: 1.2  &#10;Skins editadas y creadas por: Caballero del Lore&#10;¡Gracias, Thokora y CrazyGroup, por hacer posible este proyecto!&#10;CABALLERO DEL LORE&#10;Creatividad, identidad y pasión por el mundo del transporte virtual."><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="remolques.png" alt="Pack de skins romarco-by caballero" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>Pack de skins romarco-by caballero</h3><p>ACTUALIZADA 23/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/v1.0/PACK_DE_SKINS_ROMARCO.scs">Descargar</a></div>
 <div class="card" data-cat="" data-desc="ITC - PACK CAMIONES 01 SERVER 128 VERSION 1.0&#10;FUNCIONA EN LA VERSION 1.62.X&#10;CONTENIDO GRATUITO QUEDA PROHIBIDA SU VENTA&#10;TODOS LOS DERECHOS FUERON RESPETADOS CREDITOS A SUS RESPECTIVOS AUTORES"><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="01.png" alt="ITC PACK CAMIONES 1" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK CAMIONES 1</h3><p>ACTUALIZADA 29/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/V1.0.2/ITC_PACK_CAMIONES_01_SERVER_128.scs">Descargar</a></div>
 <div class="card" data-cat="" data-desc="ITC - PACK TRAILERS SERVER 128&#10;FUNCIONA EN LA VERSION 1.62.X&#10;CONTENIDO GRATUITO&#10;QUEDA PROHIBIDA SU VENTA&#10;AUTORES:&#10;- XTRINK&#10;- CAPI GEORGE VIRTUAL&#10;- Crazy Group &#10;- THOKORA&#10;- Virat8&#10;- Cerritos mods&#10;- FRANK_PERU&#10;- YEKKO&#10;- Invasor&#10;- LuiSxMendoza&#10;TODOS LOS DERECHOS FUERON RESPETADOS&#10;CREDITOS A SUS RESPECTIVOS AUTORES&#10;fueron enpaquetados en un solo mod por&#10;CAMIONERO PRO OFICIAL"><div class="ph" style="margin-bottom:14px"><img loading="lazy" decoding="async" src="trailers.png" alt="ITC PACK TRAILERS" style="width:100%;height:100%;object-fit:cover;display:block;"></div><h3>ITC PACK TRAILERS</h3><p>ACTUALIZADA 29/11/2026</p><a class="dl" href="https://github.com/Anderson-CPU-a11/ITC/releases/download/1.0.0/ITC_PACK_TRAILERS_SERVER_128.scs">Descargar</a></div>
@@ -543,6 +567,15 @@ window.ITC={
    <div class="card"><h3>🚛 ¡MOD IMPERDIBLE! CATRACHA W900 + PACK DE ANTENAS | ATS</h3><p>Por: Caballero</p><a class="dl" href="https://www.youtube.com/watch?v=TpCgndAauhQ">Ver video</a></div>
 </div>
 </div></section>
+<section class="sale" id="directo"><div class="wrap">
+<div class="kicker">En vivo</div>
+<h2>Directo</h2>
+<p style="margin-top:18px">Cuando <b>Caballero del Lore</b> esté en directo en YouTube, la transmisión aparece aquí automáticamente.</p>
+<div class="lv" id="lv">
+<div class="lvh"><span class="lvb" id="lvb"><i></i><span id="lvbt">Buscando…</span></span><span class="lvt" id="lvt"></span></div>
+<div class="lvp" id="lvp"><div class="lvwait">Buscando transmisión…</div></div>
+<div class="lvf"><a class="btn sm" id="lvyt" href="https://www.youtube.com/@Caballero_del_Lore" target="_blank" rel="noopener">Ver en YouTube</a><a class="btn ghost sm" id="lvsub" href="https://www.youtube.com/@Caballero_del_Lore" target="_blank" rel="noopener">Suscribirme</a><span class="lvn" id="lvn"></span></div>
+</div></div></section>
 <section id="reglas"><div class="wrap">
 <div class="kicker">Convivencia</div>
 <h2>Reglas de la comunidad</h2>
@@ -618,7 +651,7 @@ function sc(){var h=document.documentElement.scrollHeight-innerHeight;p.style.wi
 var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;sc()})}},{passive:true});sc();
 t.onclick=function(){scrollTo({top:0})};
 if(!RM){
-Q('.kicker,h2,.wrap>p,.card,.member,.post,details,.filters,.dsc,ol.rules li').forEach(function(e){e.classList.add('rv');e.style.transitionDelay=Math.min([].indexOf.call(e.parentNode.children,e),6)*90+'ms'});
+Q('.kicker,h2,.wrap>p,.card,.member,.post,details,.filters,.dsc,.lv,ol.rules li').forEach(function(e){e.classList.add('rv');e.style.transitionDelay=Math.min([].indexOf.call(e.parentNode.children,e),6)*90+'ms'});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(function(){el.style.transitionDelay=''},1500)})},{threshold:.12});
 Q('.rv').forEach(function(e){io.observe(e)});
 }
@@ -870,6 +903,59 @@ $('dref').onclick=function(){var b=this;if(b.disabled)return;b.disabled=true;b.t
  load().then(function(){b.textContent='Actualizado ✓';setTimeout(function(){b.disabled=false;b.textContent='⟳ Actualizar'},10000)})};
 function loop(){clearInterval(tm);clearInterval(tu);tm=setInterval(function(){if(vis&&!document.hidden)load()},60000);tu=setInterval(function(){if(vis&&!document.hidden)upd()},10000)}
 new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!S._st){S._st=1;load();loop()}},{rootMargin:'500px 0px'}).observe(box);
+})();
+</script>
+<script>
+(function(){
+var C=(window.ITC&&ITC.directo)||{},sec=document.getElementById('directo');if(!sec)return;
+var $=function(i){return document.getElementById(i)};
+var CH=C.canalId||'',KEY=C.apiKey||'',URLC=C.canal||'https://www.youtube.com/@Caballero_del_Lore',NAME=C.nombre||'el canal';
+var cur='',navA=document.querySelector('nav .links a[href="#directo"]');
+$('lvsub').href=URLC+(URLC.indexOf('?')<0?'?':'&')+'sub_confirmation=1';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function thumb(id){return 'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg'}
+function frame(src,title){var p=$('lvp'),f=document.createElement('iframe');p.textContent='';f.src=src;f.title=title;f.loading='lazy';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';p.appendChild(f)}
+function poster(img,cap,src,title){var p=$('lvp'),b=el('button','lvposter');b.type='button';b.setAttribute('aria-label','Reproducir: '+title);
+ if(img)b.style.backgroundImage='linear-gradient(transparent,transparent),url("'+img+'")';
+ b.appendChild(el('span','lvplay','▶'));b.appendChild(el('span','lvcap',cap));b.onclick=function(){frame(src,title)};p.textContent='';p.appendChild(b)}
+function when(ms){return new Date(ms).toLocaleString('es',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}
+function show(s){
+ $('lvn').textContent=s.note||'';
+ if(navA)navA.classList.toggle('lvdot',s.k==='live');
+ var key=s.k+':'+(s.id||'');if(key===cur)return;cur=key;
+ var b=$('lvb');b.className='lvb'+(s.k==='live'?' on':s.k==='up'?' up':'');
+ $('lvbt').textContent=s.k==='live'?'En directo':s.k==='up'?'Próximo directo':s.k==='off'?'Fuera de línea':'Canal de YouTube';
+ $('lvt').textContent=s.title||'';
+ var vv=(s.k==='live'||s.k==='up')&&s.id;
+ $('lvyt').href=vv?'https://www.youtube.com/watch?v='+encodeURIComponent(s.id):URLC;
+ $('lvyt').textContent=vv?'Ver en YouTube':'Ir al canal';
+ if(s.k==='live')frame('https://www.youtube-nocookie.com/embed/'+encodeURIComponent(s.id)+'?rel=0',s.title||'Directo');
+ else if(s.k==='up')poster(thumb(s.id),'Empieza el '+when(s.at),'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(s.id)+'?rel=0',s.title||'Próximo directo');
+ else if(s.k==='off')poster(thumb(s.id),'Último video: '+(s.vt||''),'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(s.id)+'?autoplay=1&rel=0',s.vt||'Último video');
+ else poster('','Directo de '+NAME+' en YouTube','https://www.youtube.com/embed/live_stream?channel='+encodeURIComponent(CH)+'&autoplay=1&rel=0','Directo de '+NAME)}
+function api(q){return fetch('https://www.googleapis.com/youtube/v3/'+q+(q.indexOf('?')<0?'?':'&')+'key='+encodeURIComponent(KEY)).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function getId(){if(CH)return Promise.resolve(CH);var m=/@([^\/?#]+)/.exec(URLC);if(!m)return Promise.reject();
+ return api('channels?part=id&forHandle='+encodeURIComponent('@'+m[1])).then(function(j){CH=j.items&&j.items[0]&&j.items[0].id;if(!CH)throw 0;return CH})}
+function sched(x){return Date.parse((x.liveStreamingDetails||{}).scheduledStartTime)||0}
+function check(){
+ return getId().then(function(id){return api('playlistItems?part=contentDetails&maxResults=10&playlistId=UU'+id.slice(2))})
+ .then(function(j){var ids=(j.items||[]).map(function(i){return i.contentDetails.videoId});if(!ids.length)throw 0;return api('videos?part=snippet,liveStreamingDetails&id='+ids.join(','))})
+ .then(function(j){var v=(j.items||[]).slice().sort(function(a,b){return a.snippet.publishedAt<b.snippet.publishedAt?1:-1}),now=Date.now();
+  var lv=v.filter(function(x){return x.snippet.liveBroadcastContent==='live'})[0];
+  var up=v.filter(function(x){return x.snippet.liveBroadcastContent==='upcoming'&&sched(x)>now-6*36e5}).sort(function(a,b){return sched(a)-sched(b)})[0];
+  var last=v.filter(function(x){return x.snippet.liveBroadcastContent==='none'})[0];
+  if(lv){var n=+(lv.liveStreamingDetails||{}).concurrentViewers;return{k:'live',id:lv.id,title:lv.snippet.title,note:n?n.toLocaleString('es')+(n===1?' espectador':' espectadores'):''}}
+  if(up)return{k:'up',id:up.id,title:up.snippet.title,at:sched(up),note:''};
+  if(last)return{k:'off',id:last.id,vt:last.snippet.title,title:NAME+' no está en directo ahora',note:'Vuelve pronto o mira su último video.'};
+  throw 0})}
+function run(){
+ if(!KEY){show({k:'nokey',title:'Directo de '+NAME,note:''});return}
+ var c=null;try{c=JSON.parse(localStorage.getItem('itc_live_v1')||'null')}catch(e){}
+ if(c&&Date.now()-c.t<240000){show(c.s);return}
+ check().then(function(s){try{localStorage.setItem('itc_live_v1',JSON.stringify({t:Date.now(),s:s}))}catch(e){}show(s)})
+ .catch(function(){if(!cur)show({k:'nokey',title:'Directo de '+NAME,note:''})})}
+function start(){run();setInterval(function(){if(!document.hidden)run()},300000)}
+if(document.readyState==='complete')setTimeout(start,600);else addEventListener('load',function(){setTimeout(start,600)});
 })();
 </script>
 </body>
