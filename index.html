@@ -383,7 +383,18 @@ section.discord{background:radial-gradient(ellipse at 50% 0%,rgba(224,17,31,.26)
 .lvn{margin-left:auto;color:var(--mute);font-size:15px}
 nav .links a.lvdot::after{content:"";display:inline-block;width:8px;height:8px;margin-left:7px;border-radius:50%;background:var(--red);box-shadow:0 0 9px var(--red);animation:dp 1.4s ease-in-out infinite}
 @media (max-width:600px){.lv{padding:14px;border-radius:24px}.lvplay{width:64px;height:64px;font-size:24px}.lvn{margin-left:0;width:100%}}
-html{scroll-padding-top:52px}
+/* contador convoy */
+.cd{margin-top:16px;padding:16px 18px;border-radius:18px;background:rgba(224,17,31,.08);border:1px solid rgba(224,17,31,.4)}
+.cdt{display:block;margin-bottom:10px;font:700 14px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--red2)}
+.cdg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px}
+.cdg span{text-align:center;padding:10px 4px;border-radius:14px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.1)}
+.cdg b{display:block;font:700 clamp(24px,5vw,32px)/1 var(--head);color:#fff;font-variant-numeric:tabular-nums}
+.cdg i{display:block;margin-top:4px;font:600 12px var(--head);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cd.live{border-color:var(--red);box-shadow:0 0 26px rgba(224,17,31,.4)}
+.cd.live .cdg,.cd.done .cdg{display:none}
+.cd.live .cdt{margin:0;font-size:18px;color:#fff}
+.cd.done .cdt{margin:0;color:var(--mute)}
+  html{scroll-padding-top:52px}
 .hero{isolation:isolate}
 .hero::after{display:none}
 section{z-index:1;margin-top:-34px;padding:124px 0 92px;border-radius:38px 38px 0 0;border-top:1px solid rgba(255,255,255,.07);box-shadow:0 -18px 46px -14px rgba(224,17,31,.16)}
@@ -522,8 +533,8 @@ window.ITC={
 <div class="kicker">Novedades</div>
 <h2>Anuncios</h2>
 <div class="news">
-<article class="post"><div class="ph"><img loading="lazy" decoding="async" src="haul.jpg" alt="Imperium Truckers Corporation" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div><small>16/12/2026</small><h3>🚛🇨🇴 ¡IMPERIUM TRUCKERS CORPORATION TIENE UNA INVITACIÓN ESPECIAL!</h3><p><br>¡GRAN CONVOY EN CAMIONES HAULPM 16 DE DICIEMBRE DE 2026 A LAS 6:00PM<br><br><br></p></div></article>
-<article class="post"><div class="ph"><img loading="lazy" decoding="async" src="clasi.jpg" alt="Imperium Truckers Corporation" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div><small>15/11/2026</small><h3>🚛🇨🇴 ¡IMPERIUM TRUCKERS CORPORATION TIENE UNA INVITACIÓN ESPECIAL!</h3><p>¡Saludos, compañeros camioneros!<br>Desde Imperium Truckers Corporation queremos extender una cordial invitación a todos los jugadores de Mapkalo y a nuestras comunidades aliadas para participar en una actividad muespecial:<br>🏁 ¡GRAN CONVOY DE CAMIONES CLÁSICOS!<br>Queremos rendir homenaje a aquellos gigantes que hicieron historia en las carreteras colombianas, recorriendo nuestras montañas, superando caminos difíciles y convirtiéndose en verdaderos pioneros del transporte de carga.<br>En esta ocasión, tendremos como protagonistas dos grandes representantes de aquella época: el Chevrolet Kodiak y el Chevrolet Super Brigadier. Dos máquinas que nos recuerdan una parte importante de la historia camionera de nuestro país.<br>🤝 La invitación está abierta a todos los jugadores que quieran sumarse a esta experiencia y, especialmente, a nuestras comunidades aliadas. ¡Será una excelente oportunidad para compartir carretera, fortalecer la amistad entre comunidades y disfrutar juntos de nuestra pasión por los camiones!<br>📢 ¡IMPORTANTE!<br>La fecha, la ruta, el servidor y los demás detalles de organización serán anunciados próximamente.<br>Por ahora, vayan preparando sus máquinas y corriendo la voz. ¡Esperamos contar con ustedes!<br>Imperium Truckers Corporation<br>Una misma carretera, una misma pasión. 🚛🇨🇴</p></div></article>
+  <article class="post"><div class="ph"><img loading="lazy" decoding="async" src="haul.jpg" alt="Gran convoy en camiones Haul" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div><small>16/12/2026</small><h3>🚛 ¡GRAN CONVOY EN CAMIONES HAULPM!</h3><p>📅 16 DE DICIEMBRE DE 2026<br>🕕 6:00 PM (hora Colombia)</p>
+<div class="cd" id="cd" data-fecha="2026-12-16T18:00:00-05:00" role="timer"><b class="cdt" id="cdt">Calculando…</b><div class="cdg"><span><b id="cdd">--</b><i>días</i></span><span><b id="cdh">--</b><i>horas</i></span><span><b id="cdm">--</b><i>min</i></span><span><b id="cds">--</b><i>seg</i></span></div></div></div></article>
 </div>
 </div></section>
 <section id="mods"><div class="wrap">
@@ -957,6 +968,30 @@ function run(){
 function start(){run();setInterval(function(){if(!document.hidden)run()},300000)}
 if(document.readyState==='complete')setTimeout(start,600);else addEventListener('load',function(){setTimeout(start,600)});
 })();
+  <script>
+(function(){
+var c=document.getElementById('cd');if(!c)return;
+var T=Date.parse(c.dataset.fecha);if(isNaN(T))return;
+var D=3*36e5,id,$=function(i){return document.getElementById(i)};
+function p(n){return n<10?'0'+n:''+n}
+function tick(){
+ var d=T-Date.now();
+ if(d>0){
+  var s=Math.floor(d/1000);
+  c.className='cd';$('cdt').textContent='Faltan para el convoy';
+  $('cdd').textContent=p(Math.floor(s/86400));
+  $('cdh').textContent=p(Math.floor(s%86400/3600));
+  $('cdm').textContent=p(Math.floor(s%3600/60));
+  $('cds').textContent=p(s%60);
+ }else if(-d<D){
+  c.className='cd live';$('cdt').textContent='🔴 ¡El convoy está en marcha! Entra al Discord';
+ }else{
+  c.className='cd done';$('cdt').textContent='Este convoy ya terminó. ¡Gracias por participar!';clearInterval(id);
+ }
+}
+id=setInterval(function(){if(!document.hidden)tick()},1000);tick();
+})();
+</script>
 </script>
 </body>
 </html>
