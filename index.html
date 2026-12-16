@@ -968,7 +968,8 @@ function run(){
 function start(){run();setInterval(function(){if(!document.hidden)run()},300000)}
 if(document.readyState==='complete')setTimeout(start,600);else addEventListener('load',function(){setTimeout(start,600)});
 })();
-  <script>
+</script>
+    <script>
 (function(){
 var c=document.getElementById('cd');if(!c)return;
 var T=Date.parse(c.dataset.fecha);if(isNaN(T))return;
@@ -991,7 +992,6 @@ function tick(){
 }
 id=setInterval(function(){if(!document.hidden)tick()},1000);tick();
 })();
-</script>
 </script>
 </body>
 </html>
