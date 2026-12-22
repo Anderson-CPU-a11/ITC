@@ -1,0 +1,18 @@
+name = "itc-ruleta"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "itc_ruleta"
+database_id = "PEGA_AQUI_EL_ID_QUE_TE_DA_wrangler_d1_create"
+
+[vars]
+ALLOWED_ORIGIN = "https://imperiumitc.com,https://www.imperiumitc.com"
+GOOGLE_CLIENT_ID = "PEGA_AQUI_TU_CLIENT_ID.apps.googleusercontent.com"
+ADMIN_EMAILS = "tucorreo@gmail.com"
+COOLDOWN_HOURS = "5"
+# "1" = obliga a iniciar sesion con Google para girar (evita trampas borrando datos del navegador)
+REQUIRE_GOOGLE = "0"
+
+# El secreto NO va aqui. Se crea con:  npx wrangler secret put SECRET
