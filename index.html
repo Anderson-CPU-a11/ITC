@@ -148,51 +148,16 @@ footer{position:relative;border-top:1px solid var(--line);padding:30px 0;color:v
 footer .bar{height:2px;width:160px;margin:0 auto 16px;background:linear-gradient(90deg,transparent,var(--red),transparent);animation:barp 3s ease-in-out infinite}@keyframes barp{50%{opacity:.4}}
 #top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border:0;background:var(--red);color:#fff;font:700 20px var(--head);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #top.on{opacity:1;pointer-events:auto}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
-nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:radial-gradient(circle at 10px 0,#fff 0 8px,transparent 9px) 0 0/20px 10px repeat-x;opacity:.92;pointer-events:none}
-.lights{position:absolute;top:0;left:0;right:0;height:60px;z-index:3;pointer-events:none;overflow:hidden}
-.lights svg{position:absolute;top:0;left:0}
-.lights i{position:absolute;width:11px;height:16px;margin-left:-5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:tw 1.6s ease-in-out infinite;animation-delay:var(--d)}
-.lights i::before{content:"";position:absolute;left:2px;top:-5px;width:7px;height:6px;background:#333}
-@keyframes tw{50%{opacity:.25}}
-.orn{position:absolute;top:0;z-index:2;width:2px;height:var(--h);background:rgba(255,255,255,.5);transform-origin:50% 0;animation:sw 4s ease-in-out infinite;animation-delay:var(--d);pointer-events:none}
-.orn i{position:absolute;bottom:-26px;left:-22px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 6%,#ff5a64 12%,#e0111f 45%,#6b050c 100%);box-shadow:0 0 22px rgba(224,17,31,.7)}
-.orn i::before{content:"";position:absolute;top:-8px;left:15px;width:16px;height:9px;background:#d9d9d9;border-radius:2px}
-@keyframes sw{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
-@media (max-width:700px){.orn.o2{display:none}}
-.xtag{display:block;width:max-content;max-width:100%;margin:0 auto 18px;font:700 15px var(--head);letter-spacing:.14em;text-transform:uppercase;padding:7px 22px;border:1px solid var(--red);background:rgba(224,17,31,.15);animation:rise 1s both}
-.xcd{margin:22px 0 0;max-width:none;color:var(--mute);font:600 16px var(--head)}
-.xcd b{color:#fff;font-size:24px}
 .soc{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit}
 .soc p{margin:2px 0 0}
 .ico{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 24px var(--head);background:linear-gradient(135deg,var(--red),#7d0710);box-shadow:0 0 16px rgba(224,17,31,.5);transition:transform .3s}
 .soc:hover .ico{transform:rotate(-12deg) scale(1.12)}
-footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:12px;background:radial-gradient(circle at 12px 0,#fff 0 9px,transparent 10px) 0 0/24px 12px repeat-x}
 .grp{margin:44px 0 0;font:700 24px var(--head);display:flex;align-items:center;gap:14px}
 .grp::after{content:"";flex:1;height:5px;background:repeating-linear-gradient(135deg,var(--red) 0 8px,#fff 8px 16px);opacity:.7}
 .grp+.members{margin-top:34px}
 .avatar{position:relative}
-.avatar::before{content:"";position:absolute;top:-24px;left:9px;width:70px;height:34px;background:var(--red);border-radius:70px 70px 0 0/90px 90px 0 0;transform:rotate(-10deg);box-shadow:inset 0 -10px 0 #fff;z-index:1}
-.avatar::after{content:"";position:absolute;top:-31px;right:7px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;z-index:2}
 .member.adm{border-color:var(--red);box-shadow:0 0 22px rgba(224,17,31,.25)}
 .member.adm p{color:var(--red2);font-weight:600}
-section.alt::after{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:radial-gradient(circle at 15px 5px,#ff2a36 0 4px,transparent 5px) 0 0/60px 10px,radial-gradient(circle at 45px 5px,#fff 0 4px,transparent 5px) 0 0/60px 10px;filter:drop-shadow(0 0 5px #ff2a36);animation:tw2 1.4s ease-in-out infinite alternate;pointer-events:none}
-@keyframes tw2{to{opacity:.3}}
-.sleigh{position:absolute;top:20%;left:0;z-index:1;font-size:36px;white-space:nowrap;text-shadow:0 0 12px rgba(224,17,31,.8);animation:fly 24s linear infinite;animation-delay:-6s;pointer-events:none}
-@keyframes fly{0%{transform:translate(110vw,10px)}50%{transform:translate(50vw,-26px)}100%{transform:translate(-40vw,0)}}
-.gift{text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(224,17,31,.3),transparent 65%),#050505}
-.gift h2::after{margin:14px auto 0}
-.gift .wrap>p{margin-left:auto;margin-right:auto}
-.box{position:relative;display:block;margin:44px auto 10px;width:130px;height:130px;background:none;border:0;cursor:pointer}
-.box:not(.open){animation:bob 2s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.box .body{position:absolute;left:8px;right:8px;bottom:0;height:84px;background:linear-gradient(90deg,var(--red) 40%,#fff 40% 60%,var(--red) 60%);box-shadow:0 0 34px rgba(224,17,31,.55)}
-.box .lid{position:absolute;left:0;right:0;top:20px;height:34px;background:linear-gradient(90deg,#b30d19 40%,#fff 40% 60%,#b30d19 60%);transition:transform .5s;transform-origin:left bottom;z-index:1}
-.box .lid::before,.box .lid::after{content:"";position:absolute;top:-18px;width:30px;height:22px;border:5px solid #fff;border-radius:50% 50% 0 50%}
-.box .lid::before{left:calc(50% - 34px);transform:rotate(-20deg)}
-.box .lid::after{left:calc(50% + 4px);transform:scaleX(-1) rotate(-20deg)}
-.box.open .lid{transform:translateY(-44px) rotate(-18deg)}
-.gm{font:600 21px var(--head);color:#fff;min-height:3.2em;animation:rise .6s both}
 .bgimg{position:absolute;inset:0;opacity:.3;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMax slice'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(130,10,22)'/><stop offset='1' stop-color='rgb(0,0,0)'/></linearGradient></defs><rect width='1600' height='900' fill='url(%23g)'/><circle cx='1180' cy='320' r='150' fill='rgb(224,17,31)' opacity='.55'/><path d='M0 640 L200 470 L360 570 L560 400 L760 580 L960 440 L1160 600 L1380 450 L1600 590 V900 H0Z' fill='rgb(44,12,16)'/><path d='M0 720 L240 600 L420 680 L640 560 L880 700 L1100 600 L1340 700 L1600 620 V900 H0Z' fill='rgb(22,6,8)'/><rect y='740' width='1600' height='160' fill='rgb(10,10,10)'/><path d='M0 840 H1600' stroke='rgb(255,255,255)' stroke-width='5' stroke-dasharray='90 70' opacity='.5'/><g fill='rgb(6,6,6)' stroke='rgb(255,59,71)' stroke-width='3'><rect x='300' y='540' width='700' height='200'/><path d='M1010 740 V520 H1110 L1135 620 H1320 L1342 700 V740Z'/><rect x='1000' y='430' width='12' height='100'/><circle cx='470' cy='745' r='42'/><circle cx='560' cy='745' r='42'/><circle cx='900' cy='745' r='42'/><circle cx='1070' cy='745' r='42'/><circle cx='1260' cy='745' r='42'/></g><rect x='1040' y='545' width='55' height='45' fill='rgb(255,200,205)' opacity='.6'/><circle cx='1338' cy='690' r='70' fill='rgb(255,255,255)' opacity='.28'/></svg>") center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 60%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 60%,transparent);animation:pan 40s ease-in-out infinite alternate;will-change:transform}
 @keyframes pan{from{transform:scale(1.05) translateX(-1.5%)}to{transform:scale(1.12) translateX(1.5%)}}
 .fl{perspective:1400px;animation:rise .9s both,float 5s ease-in-out .9s infinite}
@@ -376,13 +341,11 @@ html{scroll-padding-top:52px}
 .hero::after{display:none}
 section{z-index:1;margin-top:-34px;padding:124px 0 92px;border-radius:38px 38px 0 0;border-top:1px solid rgba(255,255,255,.07);box-shadow:0 -18px 46px -14px rgba(224,17,31,.16)}
 section.alt{background:linear-gradient(180deg,#120b0c 0,#0b0b0b 260px)}
-section:not(.alt):not(.sale):not(.discord):not(.gift){background:linear-gradient(180deg,#070707 0,#000 260px)}
-section.alt::after{left:30px;right:30px;top:2px;border-radius:10px}
+section:not(.alt):not(.sale):not(.discord){background:linear-gradient(180deg,#070707 0,#000 260px)}
 .kicker{display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(224,17,31,.12);border:1px solid rgba(224,17,31,.38);font-size:14px;margin-bottom:16px}
 .kicker::before{display:none}
 h2::after{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--red),#ff8a92)}
 .grp::after{height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(224,17,31,.8),transparent);opacity:1}
-.xtag{border-radius:999px;padding:8px 24px}
 .btn{clip-path:none;border-radius:999px;padding:14px 32px;box-shadow:0 10px 26px -8px rgba(224,17,31,.65)}
 .btn:hover{box-shadow:0 14px 30px -8px rgba(224,17,31,.8)}
 .btn.ghost{box-shadow:0 10px 26px -10px rgba(255,255,255,.45)}
@@ -415,8 +378,6 @@ ol.rules li{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.
 #modgrid .card,#mapgrid .card{display:flex;flex-direction:column}
 #modgrid .card .dl,#mapgrid .card .dl{margin-top:auto;align-self:flex-start}
 #modgrid .card p,#mapgrid .card p{margin-bottom:16px}
-.box .body{border-radius:8px 8px 18px 18px}
-.box .lid{border-radius:10px}
 @media (max-width:1180px){nav .links{border-radius:20px;border:1px solid rgba(255,255,255,.1);top:calc(100% + 8px)}}
 @media (max-width:700px){section{margin-top:-26px;padding:106px 0 76px;border-radius:28px 28px 0 0}.card,.member,.post{border-radius:18px}}
 </style>
@@ -456,25 +417,22 @@ window.ITC={
 };
 </script>
 <div id="load"><img data-l alt=""></div>
-<div id="prog"></div><div id="glow"></div><canvas id="snow" aria-hidden="true"></canvas>
+<div id="prog"></div><div id="glow"></div>
 <nav><div class="wrap">
 <img data-l width="42" height="42" alt="Logo ITC">
 <div class="links" id="navlinks">
-<a href="#inicio">Inicio</a><a href="#anuncios">Anuncios</a><a href="#mods">Mods</a><a href="#ventas">Ventas</a><a href="#videos">Videos</a><a href="#regalo">Regalo</a><a href="#reglas">Reglas</a><a href="#discord">Discord</a><a href="#nosotros">Nosotros</a><a href="#comunidad">Comunidad</a><a href="#redes">Redes</a><a href="#aliados">Aliados</a>
+<a href="#inicio">Inicio</a><a href="#anuncios">Anuncios</a><a href="#mods">Mods</a><a href="#ventas">Ventas</a><a href="#videos">Videos</a><a href="#reglas">Reglas</a><a href="#discord">Discord</a><a href="#nosotros">Nosotros</a><a href="#comunidad">Comunidad</a><a href="#redes">Redes</a><a href="#aliados">Aliados</a>
 </div>
 <button class="kebab" id="kebab" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
 </div></nav>
-<div class="ticker" aria-label="Avisos"><span>❄ ¡Feliz Navidad desde ITC! ❄ ◆ Bienvenido a Imperium Truckers Corporation ◆ Reclutamiento abierto ◆ Convoy de inauguración muy pronto ◆ Únete a nuestro Discord ◆ Camino despejado, conductores</span></div>
-<header class="hero" id="inicio"><div class="bgimg" aria-hidden="true"></div><canvas id="fx"></canvas><div class="road"></div><div class="sleigh" aria-hidden="true">🦌🦌🛷</div><div class="lights" id="lights" aria-hidden="true"></div>
-<div class="orn" style="left:5%;--h:100px;--d:0s"><i></i></div><div class="orn o2" style="left:13%;--h:150px;--d:-1.2s"><i></i></div><div class="orn o2" style="left:87%;--h:120px;--d:-2.2s"><i></i></div><div class="orn" style="left:95%;--h:160px;--d:-.6s"><i></i></div>
+<div class="ticker" aria-label="Avisos"><span>Bienvenido a Imperium Truckers Corporation ◆ Reclutamiento abierto ◆ Convoy de inauguración muy pronto ◆ Únete a nuestro Discord ◆ Camino despejado, conductores</span></div>
+<header class="hero" id="inicio"><div class="bgimg" aria-hidden="true"></div><canvas id="fx"></canvas><div class="road"></div>
 <div class="wrap">
-<div class="xtag">❄ ¡Feliz Navidad, conductores! ❄</div>
 <div class="logo" id="lg"><div class="halo"></div><div class="fl"><div class="spin" role="img" aria-label="Imperium Truckers Corporation, ITC"><i class="l" style="transform:translateZ(-12px)"></i><i class="l" style="transform:translateZ(-8px)"></i><i class="l" style="transform:translateZ(-4px)"></i><i class="l" style="transform:translateZ(0px)"></i><i class="l" style="transform:translateZ(4px)"></i><i class="l" style="transform:translateZ(8px)"></i><i class="l" style="transform:translateZ(12px)"></i><i class="f"></i><i class="k"></i></div></div></div>
 <h1>Imperium Truckers Corporation</h1>
 <div class="tw"><span id="tw">Convoyes épicos</span><i class="cur"></i></div>
 <p class="lead">Una nueva comunidad de American Truck Simulator. Conduce con respeto, viaja en convoy y crece con nosotros desde el primer kilómetro.</p>
 <div class="cta"><a class="btn" href="#discord">Unirme a ITC</a><a class="btn ghost" href="#anuncios">Ver anuncios</a></div>
-<p class="xcd" id="xcd"></p>
 </div></header>
 <section class="alt" id="anuncios"><div class="wrap">
 <div class="kicker">Novedades</div>
@@ -559,13 +517,6 @@ window.ITC={
   <div class="card"><h3>🚛🔥 ¡NUEVA ACTUALIZACIÓN DE MAPKALO! 🇨🇴 | American Truck Simulator 🇺🇸 Nuevas mejoras. 🔥</h3><p>Por: AndersonM</p><a class="dl" href="https://www.youtube.com/watch?v=atKWiGQznVo">Ver video</a></div>
 </div>
 </div></section>
-<section class="gift" id="regalo"><div class="wrap">
-<div class="kicker">Sorpresa</div>
-<h2>Regalo de ITC</h2>
-<p style="margin-top:18px">Toca el regalo para ver tu mensaje navideño.</p>
-<button class="box" id="box" aria-label="Abrir regalo"><span class="lid"></span><span class="body"></span></button>
-<p class="gm" id="gm">¿Qué habrá dentro?</p>
-</div></section>
 <section id="reglas"><div class="wrap">
 <div class="kicker">Convivencia</div>
 <h2>Reglas de la comunidad</h2>
@@ -649,7 +600,7 @@ window.ITC={
 <p style="margin-top:18px">Comunidades y empresas que caminan con ITC.</p>
 <div class="allies" id="allies"></div>
 </div></section>
-<footer><div class="bar"></div>© 2026 Imperium Truckers Corporation (ITC). Comunidad no oficial de American Truck Simulator.<br>❄ ¡Felices fiestas! ❄</footer>
+<footer><div class="bar"></div>© 2026 Imperium Truckers Corporation (ITC). Comunidad no oficial de American Truck Simulator.</footer>
 <div id="vm" role="dialog" aria-modal="true" aria-label="Detalle de la skin"><div class="vbox"><button id="vx" type="button" aria-label="Cerrar">×</button><div class="vimg"><img id="vimg" alt=""></div><div class="vinfo"><small id="vs">Skin personalizada</small><h3 id="vt"></h3><p id="vd"></p><p id="vx2"></p><div class="price" id="vp"></div><a class="btn" id="vb" target="_blank" rel="noopener">Comprar</a></div></div></div>
 <button id="top" aria-label="Volver arriba">↑</button>
 <script>
@@ -682,35 +633,9 @@ function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
 rs();addEventListener('resize',rs);
 function mk(r){return{x:Math.random()*W,y:r?Math.random()*H:H+10,s:Math.random()*2+.6,v:Math.random()*.8+.3,a:Math.random()*.6+.3,d:Math.random()*6}}
 for(var i=0;i<(innerWidth<700?16:34);i++)P.push(mk(true));var l0=0;(function draw(t){requestAnimationFrame(draw);if(!HERO||document.hidden||t-l0<33)return;l0=t;cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,90,100,.6)';cx.beginPath();P.forEach(function(q){q.y-=q.v*2;q.x+=Math.sin(q.d+=.04)*.8;if(q.y<-10)Object.assign(q,mk());cx.moveTo(q.x+q.s,q.y);cx.arc(q.x,q.y,q.s,0,6.3)});cx.fill()})(0);
-var WS=['Convoyes épicos','Comunidad unida','Respeto en la carretera','Rumbo a la gloria','Navidad sobre ruedas'],wi=0,ci=0,dl=0,el=$('tw');
+var WS=['Convoyes épicos','Comunidad unida','Respeto en la carretera','Rumbo a la gloria'],wi=0,ci=0,dl=0,el=$('tw');
 (function ty(){var w=WS[wi],d=70;ci+=dl?-1:1;el.textContent=w.slice(0,ci);if(!dl&&ci===w.length){dl=1;d=1500}else if(dl&&ci===0){dl=0;wi=(wi+1)%WS.length;d=300}else if(dl)d=35;setTimeout(ty,d)})();
 }
-})();
-</script>
-<script>
-(function(){
-var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,c=document.getElementById('snow');
-if(RM){c.remove()}else{
-var x=c.getContext('2d'),W,H,S=[];
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
-for(var i=0;i<(innerWidth<700?22:42);i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,v:Math.random()*.9+.4,d:Math.random()*6});var l1=0;(function f(t){requestAnimationFrame(f);if(document.hidden||t-l1<33)return;l1=t;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';x.beginPath();S.forEach(function(q){q.y+=q.v*2;q.d+=.024;q.x+=Math.sin(q.d);if(q.y>H+5){q.y=-5;q.x=Math.random()*W}x.moveTo(q.x+q.r,q.y);x.arc(q.x,q.y,q.r,0,6.3)});x.fill()})(0);
-}
-var L=document.getElementById('lights');
-function lights(){var w=L.offsetWidth,sg=Math.max(2,Math.round(w/320)),sl=w/sg,pts=[],h,k=0,xx,y;
-for(xx=0;xx<=w;xx+=8)pts.push(xx+','+(3+Math.sin((xx%sl)/sl*Math.PI)*22).toFixed(1));
-h='<svg width="'+w+'" height="30"><polyline points="'+pts.join(' ')+'" fill="none" stroke="#555" stroke-width="2"/></svg>';
-for(xx=24;xx<w;xx+=66,k++){y=4+Math.sin((xx%sl)/sl*Math.PI)*22;h+='<i style="left:'+xx+'px;top:'+y.toFixed(1)+'px;--c:'+(k%2?'#fff':'#ff2a36')+';--d:'+(k%4*.4)+'s"></i>'}
-L.innerHTML=h}
-lights();var lt;addEventListener('resize',function(){clearTimeout(lt);lt=setTimeout(lights,150)});
-var n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),nx=new Date(n.getFullYear(),11,25),d=Math.round((nx-t0)/864e5);
-if(d<0){nx=new Date(n.getFullYear()+1,11,25);d=Math.round((nx-t0)/864e5)}
-document.getElementById('xcd').innerHTML=d===0?'¡Hoy es Navidad!':d===1?'Falta <b>1</b> día para Navidad':'Faltan <b>'+d+'</b> días para Navidad';
-})();
-</script>
-<script>
-(function(){
-var b=document.getElementById('box'),g=document.getElementById('gm'),M=['Que Santa te lleve la carga a tiempo y sin multas.','Te regalamos buen clima, carretera libre y tanque lleno.','Un abrazo de toda la familia ITC. ¡Felices fiestas!','Que el nuevo año venga con más convoyes y más kilómetros juntos.','Santa dice: ¡revisa tus frenos antes de repartir regalos!','Que nunca te falte diésel, compañía ni buena música en la cabina.','Deseo de Navidad: un convoy gigante con toda la comunidad.'],last=-1;
-b.onclick=function(){var i;do{i=Math.floor(Math.random()*M.length)}while(i===last);last=i;b.classList.remove('open');void b.offsetWidth;b.classList.add('open');g.style.animation='none';void g.offsetWidth;g.style.animation='';g.textContent=M[i]};
 })();
 </script>
 <script>
@@ -807,10 +732,6 @@ hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect
 hero.addEventListener('pointerleave',function(){fl.style.translate='';ha.style.translate=''});
 }
 Q('.btn').forEach(function(b){b.addEventListener('pointerdown',function(e){var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},650)})});
-function confetti(x,y){var c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var g=c.getContext('2d'),P=[],i,col=['#e0111f','#fff','#ff3b47','#ffd7da'];
-for(i=0;i<90;i++){var a=Math.random()*6.28,v=Math.random()*9+3;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,w:Math.random()*8+4,h:Math.random()*5+3,r:Math.random()*6,vr:Math.random()*.4-.2,c:col[i%4]})}
-var t=0;(function f(){g.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()});if(++t<150)requestAnimationFrame(f);else c.remove()})()}
-var bx=$('box');if(bx)bx.addEventListener('click',function(){var r=bx.getBoundingClientRect();confetti(r.left+r.width/2,r.top+30)});
 })();
 </script>
 <script>
