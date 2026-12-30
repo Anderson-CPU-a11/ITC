@@ -380,6 +380,25 @@ ol.rules li{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.
 #modgrid .card p,#mapgrid .card p{margin-bottom:16px}
 @media (max-width:1180px){nav .links{border-radius:20px;border:1px solid rgba(255,255,255,.1);top:calc(100% + 8px)}}
 @media (max-width:700px){section{margin-top:-26px;padding:106px 0 76px;border-radius:28px 28px 0 0}.card,.member,.post{border-radius:18px}}
+/* año nuevo */
+#ny{margin:26px auto 0;max-width:420px}
+#ny[hidden],#fw[hidden]{display:none}
+#ny .cdg{margin:0 auto}
+#fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+/* cabina */
+#cab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;width:230px;padding:10px 12px 12px;border-radius:110px 110px 20px 20px;background:linear-gradient(170deg,#1c1415,#070707 70%);border:1px solid rgba(224,17,31,.55);box-shadow:0 14px 36px -10px rgba(0,0,0,.9),0 0 22px rgba(224,17,31,.25);text-align:center;font-family:var(--head)}
+#cab svg{display:block;width:100%;height:auto}
+#cabn{transform-origin:100px 92px;transform:rotate(-90deg)}
+.cabl{display:flex;justify-content:space-between;gap:6px;margin-top:6px}
+.cabl span{flex:1;padding:3px 0;border-radius:8px;font-size:15px;background:#111;filter:grayscale(1);opacity:.35;transition:opacity .25s,filter .25s,box-shadow .25s}
+.cabl span.on{filter:none;opacity:1;box-shadow:0 0 12px rgba(255,190,60,.55)}
+#cabs{display:block;margin-top:7px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cabx{position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:#111;color:#fff;cursor:pointer;font:700 14px var(--head)}
+#cab.min{width:52px;height:52px;padding:0;border-radius:50%}
+#cab.min>:not(#cabx){display:none}
+#cab.min #cabx{inset:0;width:100%;height:100%;font-size:22px;border:0;background:transparent}
+@media (max-width:700px){#cab{width:170px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.cabl span{font-size:12px}#cabs{font-size:10px}}
+footer{padding-bottom:110px!important}
 </style>
 </head>
 <body>
@@ -426,13 +445,14 @@ window.ITC={
 <button class="kebab" id="kebab" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
 </div></nav>
 <div class="ticker" aria-label="Avisos"><span>Bienvenido a Imperium Truckers Corporation ◆ Reclutamiento abierto ◆ Convoy de inauguración muy pronto ◆ Únete a nuestro Discord ◆ Camino despejado, conductores</span></div>
-<header class="hero" id="inicio"><div class="bgimg" aria-hidden="true"></div><canvas id="fx"></canvas><div class="road"></div>
+<header class="hero" id="inicio"><div class="bgimg" aria-hidden="true"></div><canvas id="fx"></canvas><canvas id="fw" aria-hidden="true"></canvas><div class="road"></div>
 <div class="wrap">
 <div class="logo" id="lg"><div class="halo"></div><div class="fl"><div class="spin" role="img" aria-label="Imperium Truckers Corporation, ITC"><i class="l" style="transform:translateZ(-12px)"></i><i class="l" style="transform:translateZ(-8px)"></i><i class="l" style="transform:translateZ(-4px)"></i><i class="l" style="transform:translateZ(0px)"></i><i class="l" style="transform:translateZ(4px)"></i><i class="l" style="transform:translateZ(8px)"></i><i class="l" style="transform:translateZ(12px)"></i><i class="f"></i><i class="k"></i></div></div></div>
 <h1>Imperium Truckers Corporation</h1>
 <div class="tw"><span id="tw">Convoyes épicos</span><i class="cur"></i></div>
 <p class="lead">Una nueva comunidad de American Truck Simulator. Conduce con respeto, viaja en convoy y crece con nosotros desde el primer kilómetro.</p>
 <div class="cta"><a class="btn" href="#discord">Unirme a ITC</a><a class="btn ghost" href="#anuncios">Ver anuncios</a></div>
+<div class="cd" id="ny" role="timer" hidden><b class="cdt" id="nyt"></b><div class="cdg"><span><b id="nyd">--</b><i>días</i></span><span><b id="nyh">--</b><i>horas</i></span><span><b id="nym">--</b><i>min</i></span><span><b id="nys">--</b><i>seg</i></span></div></div>
 </div></header>
 <section class="alt" id="anuncios"><div class="wrap">
 <div class="kicker">Novedades</div>
@@ -602,6 +622,12 @@ window.ITC={
 </div></section>
 <footer><div class="bar"></div>© 2026 Imperium Truckers Corporation (ITC). Comunidad no oficial de American Truck Simulator.</footer>
 <div id="vm" role="dialog" aria-modal="true" aria-label="Detalle de la skin"><div class="vbox"><button id="vx" type="button" aria-label="Cerrar">×</button><div class="vimg"><img id="vimg" alt=""></div><div class="vinfo"><small id="vs">Skin personalizada</small><h3 id="vt"></h3><p id="vd"></p><p id="vx2"></p><div class="price" id="vp"></div><a class="btn" id="vb" target="_blank" rel="noopener">Comprar</a></div></div></div>
+<aside id="cab" aria-label="Cabina ITC">
+<button id="cabx" type="button" aria-label="Ocultar cabina">×</button>
+<svg viewBox="0 0 200 110" aria-hidden="true"><path d="M20 92A80 80 0 0 1 180 92" fill="none" stroke="#2a2a2a" stroke-width="10" stroke-linecap="round"/><path d="M156.6 35.4A80 80 0 0 1 180 92" fill="none" stroke="#e0111f" stroke-width="10" stroke-linecap="round"/><g fill="#a8a8a8" font-size="11" text-anchor="middle"><text x="34" y="96">0</text><text x="55" y="50">30</text><text x="100" y="31">60</text><text x="145" y="50">90</text><text x="165" y="96">120</text></g><line id="cabn" x1="100" y1="92" x2="100" y2="30" stroke="#ff3b47" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="92" r="8" fill="#f5f5f5"/><text id="cabv" x="100" y="68" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">0</text><text x="100" y="79" fill="#a8a8a8" font-size="9" text-anchor="middle">km/h</text></svg>
+<div class="cabl" aria-hidden="true"><span title="Motor">🔑</span><span title="Luces">💡</span><span title="Carga">📦</span><span title="Radio">📻</span><span title="Destino">🏁</span></div>
+<span id="cabs">Motor apagado</span>
+</aside>
 <button id="top" aria-label="Volver arriba">↑</button>
 <script>
 (function(){
@@ -860,6 +886,48 @@ function tick(){
  }
 }
 id=setInterval(function(){if(!document.hidden)tick()},1000);tick();
+})();
+</script>
+<script>
+/* cuenta regresiva y fuegos artificiales de Año Nuevo (se ocultan solos desde el 8 de enero) */
+(function(){
+var T=new Date(2027,0,1).getTime(),FIN=new Date(2027,0,8).getTime();
+var box=document.getElementById('ny'),cv=document.getElementById('fw');
+if(Date.now()>=FIN){box.remove();cv.remove();return}
+box.hidden=false;
+var $=function(i){return document.getElementById(i)},p=function(n){return n<10?'0'+n:''+n};
+function tick(){var d=T-Date.now();
+ if(d>0){var s=Math.ceil(d/1000);box.className='cd';$('nyt').textContent='Cuenta regresiva para 2027';$('nyd').textContent=p(Math.floor(s/86400));$('nyh').textContent=p(Math.floor(s%86400/3600));$('nym').textContent=p(Math.floor(s%3600/60));$('nys').textContent=p(s%60)}
+ else{box.className='cd live';$('nyt').textContent='🎆 ¡Feliz Año Nuevo 2027! 🎆'}}
+tick();setInterval(tick,1000);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){cv.remove();return}
+var g=cv.getContext('2d'),W,H,P=[],col=['#ff3b47','#ffffff','#ffd166','#4cc9f0'],last=0,next=0,vis=true;
+function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}rs();addEventListener('resize',rs);
+new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+(function f(t){requestAnimationFrame(f);if(!vis||document.hidden||t-last<33)return;last=t;
+ if(t>next){next=t+(Date.now()>=T?350:1100)+Math.random()*500;var x=W*(.1+Math.random()*.8),y=H*(.08+Math.random()*.4),c=col[Math.random()*col.length|0];
+  for(var i=0,n=innerWidth<700?30:56;i<n;i++){var a=i/n*6.283,v=2+Math.random()*4;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:c})}}
+ g.clearRect(0,0,W,H);
+ P=P.filter(function(q){q.vy+=.09;q.vx*=.97;q.vy*=.97;q.x+=q.vx;q.y+=q.vy;q.l-=.022;if(q.l<=0)return false;g.globalAlpha=q.l;g.fillStyle=q.c;g.beginPath();g.arc(q.x,q.y,2.4,0,6.3);g.fill();return true});
+ g.globalAlpha=1})(0);
+})();
+/* cabina en vivo */
+(function(){
+var c=document.getElementById('cab'),x=document.getElementById('cabx'),n=document.getElementById('cabn'),v=document.getElementById('cabv'),s=document.getElementById('cabs'),L=c.querySelectorAll('.cabl span');
+var vel=0,goal=0,ly=scrollY,lt=performance.now(),run=false;
+var NOM={inicio:'En el patio',anuncios:'Anuncios',mods:'Mods',ventas:'Tienda ITC',videos:'Videos',reglas:'Reglas',discord:'Discord',nosotros:'Nosotros',comunidad:'Comunidad',redes:'Redes',aliados:'Aliados'};
+function luces(){var h=document.documentElement.scrollHeight-innerHeight,a=h>0?scrollY/h:0,cur='inicio';
+ Object.keys(NOM).forEach(function(id){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.5)cur=id});
+ [.01,.2,.45,.7,.97].forEach(function(m,i){L[i].classList.toggle('on',a>=m)});
+ s.textContent=a>=.97?'¡Llegaste a destino!':a<.01?'Motor apagado':'Ruta: '+NOM[cur]}
+function anim(){vel+=(goal-vel)*.15;goal*=.9;var k=Math.round(vel);v.textContent=k;n.style.transform='rotate('+(vel/120*180-90)+'deg)';
+ if(vel>.5||goal>.5)requestAnimationFrame(anim);else{run=false;v.textContent=0;n.style.transform='rotate(-90deg)'}}
+addEventListener('scroll',function(){var t=performance.now(),dt=Math.max(16,t-lt);goal=Math.min(120,Math.abs(scrollY-ly)/dt*40);ly=scrollY;lt=t;luces();if(!run){run=true;requestAnimationFrame(anim)}},{passive:true});
+function min(m){c.classList.toggle('min',m);x.textContent=m?'🚛':'×';x.setAttribute('aria-label',m?'Mostrar cabina':'Ocultar cabina')}
+var g=null;try{g=localStorage.getItem('itcCab')}catch(e){}
+min(g===null?innerWidth<700:g==='1');
+x.onclick=function(){var m=!c.classList.contains('min');min(m);try{localStorage.setItem('itcCab',m?'1':'0')}catch(e){}};
+luces();
 })();
 </script>
 </body>
